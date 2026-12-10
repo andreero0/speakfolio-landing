@@ -170,7 +170,7 @@
     <nav class="fixed w-full z-50 top-0 bg-white/90 dark:bg-[#0A0A0A]/90 backdrop-blur-md border-b-2 border-[#1A1A1A] dark:border-[#333333]">
         <div class="flex justify-between items-center h-16 px-6">
             <!-- Logo -->
-            <a href="#" class="cursor-hover group flex items-center gap-3">
+            <a href="#" aria-label="SpeakFolio home" class="cursor-hover group flex items-center gap-3">
                 <div class="w-8 h-8 bg-brand-yellow flex items-center justify-center font-heading font-bold text-black border-2 border-black group-hover:rotate-45 transition-transform duration-300">1</div>
                 <span class="font-heading font-semibold text-lg uppercase tracking-tight">SpeakFolio&#8482;</span>
             </a>
@@ -187,24 +187,24 @@
                 <!-- Theme Toggle -->
                 <div class="hidden md:flex border-2 border-[#1A1A1A] dark:border-[#333333] rounded-full p-1 gap-1">
                     <button onclick="setTheme('light')" id="icon-sun" aria-label="Light theme" class="p-1 rounded-full cursor-hover text-[#1A1A1A] dark:text-white transition-colors">
-                        <iconify-icon icon="solar:sun-linear" width="16"></iconify-icon>
+                        <iconify-icon aria-hidden="true" icon="solar:sun-linear" width="16"></iconify-icon>
                     </button>
                     <button onclick="setTheme('system')" id="icon-system" aria-label="System theme" class="p-1 rounded-full cursor-hover text-[#1A1A1A] dark:text-white transition-colors">
-                        <iconify-icon icon="solar:monitor-linear" width="16"></iconify-icon>
+                        <iconify-icon aria-hidden="true" icon="solar:monitor-linear" width="16"></iconify-icon>
                     </button>
                     <button onclick="setTheme('dark')" id="icon-moon" aria-label="Dark theme" class="p-1 rounded-full cursor-hover text-[#1A1A1A] dark:text-white transition-colors">
-                        <iconify-icon icon="solar:moon-linear" width="16"></iconify-icon>
+                        <iconify-icon aria-hidden="true" icon="solar:moon-linear" width="16"></iconify-icon>
                     </button>
                 </div>
 
                 <!-- CTA -->
                 <a href="#download" class="hidden md:flex cursor-hover items-center gap-2 bg-brand-yellow text-black border-2 border-black px-4 py-2 font-heading font-semibold text-sm uppercase tracking-tight hover:translate-y-[-2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">
-                    Get the App <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                    Get the App <iconify-icon aria-hidden="true" icon="solar:arrow-right-linear" width="18"></iconify-icon>
                 </a>
 
                 <!-- Mobile Menu Icon -->
                 <button onclick="toggleMobileMenu()" class="md:hidden cursor-hover text-[#1A1A1A] dark:text-white" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" id="menu-button">
-                    <iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
+                    <iconify-icon aria-hidden="true" icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
                 </button>
             </div>
         </div>
@@ -234,10 +234,10 @@
                     <span class="font-mono text-[10px] uppercase text-gray-600 dark:text-gray-400">For Professionals</span>
                 </div>
 
-                <h1 class="space-y-2 mb-12">
+                <h1 class="space-y-2 mb-12" aria-label="Stop scrambling. Start getting recognized.">
                     <span class="reveal-text overflow-hidden block"><span class="block font-heading text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-medium uppercase tracking-tight leading-[0.9]">Stop</span></span>
                     <span class="reveal-text overflow-hidden block pl-0 md:pl-32"><span class="block font-heading text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-medium uppercase tracking-tight leading-[0.9] text-outline text-[#1A1A1A] dark:text-white">Scrambling</span></span>
-                    <span class="reveal-text overflow-hidden block"><span class="block font-heading text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-medium uppercase tracking-tight leading-[0.9]">Start Getting <span class="bg-brand-yellow text-black px-2">Recognized</span></span></span>
+                    <span class="reveal-text overflow-hidden block"><span class="block font-heading text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-medium uppercase tracking-tight leading-[0.9]">Start Getting <span class="inline-block bg-brand-yellow text-black px-2 mt-2">Recognized</span></span></span>
                 </h1>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end">
@@ -278,7 +278,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 border-2 border-[#1A1A1A] dark:border-[#333333]">
                     <div class="p-6 md:p-10 border-b-2 md:border-b-0 md:border-r-2 border-[#1A1A1A] dark:border-[#333333] bg-[#FAFAFA] dark:bg-[#111]">
                         <div class="flex items-center gap-2 mb-6">
-                            <iconify-icon icon="solar:microphone-3-linear" class="text-2xl"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:microphone-3-linear" class="text-2xl"></iconify-icon>
                             <span class="font-mono text-xs uppercase">What you say</span>
                         </div>
                         <p class="text-lg italic leading-relaxed text-gray-700 dark:text-gray-300">
@@ -287,7 +287,7 @@
                     </div>
                     <div class="p-6 md:p-10 bg-brand-mint/10">
                         <div class="flex items-center gap-2 mb-6">
-                            <iconify-icon icon="solar:document-text-linear" class="text-2xl"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:document-text-linear" class="text-2xl"></iconify-icon>
                             <span class="font-mono text-xs uppercase">What SpeakFolio writes</span>
                         </div>
                         <ul class="space-y-4 text-base md:text-lg">
@@ -338,25 +338,25 @@
                 <h2 class="font-heading text-3xl md:text-5xl uppercase tracking-tight mt-2 mb-12">Your notes, ready for the moment that counts.</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="border-2 border-[#1A1A1A] dark:border-[#333333] p-6 md:p-8 bg-white dark:bg-[#0A0A0A] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#1A1A1A] dark:hover:shadow-[4px_4px_0px_0px_#333333] transition-all">
-                        <div class="w-12 h-12 bg-brand-yellow border-2 border-black flex items-center justify-center mb-6"><iconify-icon icon="solar:clipboard-check-linear" class="text-2xl text-black"></iconify-icon></div>
+                        <div class="w-12 h-12 bg-brand-yellow border-2 border-black flex items-center justify-center mb-6"><iconify-icon aria-hidden="true" icon="solar:clipboard-check-linear" class="text-2xl text-black"></iconify-icon></div>
                         <h3 class="font-heading text-xl uppercase mb-3">Performance reviews</h3>
                         <p class="text-gray-700 dark:text-gray-300 leading-relaxed">A self-evaluation built from what you actually recorded, not what you can remember the night before.</p>
                     </div>
                     <div class="border-2 border-[#1A1A1A] dark:border-[#333333] p-6 md:p-8 bg-white dark:bg-[#0A0A0A] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#1A1A1A] dark:hover:shadow-[4px_4px_0px_0px_#333333] transition-all">
-                        <div class="w-12 h-12 bg-brand-mint border-2 border-black flex items-center justify-center mb-6"><iconify-icon icon="solar:document-text-linear" class="text-2xl text-black"></iconify-icon></div>
+                        <div class="w-12 h-12 bg-brand-mint border-2 border-black flex items-center justify-center mb-6"><iconify-icon aria-hidden="true" icon="solar:document-text-linear" class="text-2xl text-black"></iconify-icon></div>
                         <h3 class="font-heading text-xl uppercase mb-3">Resume bullets</h3>
                         <p class="text-gray-700 dark:text-gray-300 leading-relaxed">Achievement-first bullets with the outcome up front, ready for your resume or LinkedIn.</p>
                     </div>
                     <div class="border-2 border-[#1A1A1A] dark:border-[#333333] p-6 md:p-8 bg-white dark:bg-[#0A0A0A] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_#1A1A1A] dark:hover:shadow-[4px_4px_0px_0px_#333333] transition-all">
-                        <div class="w-12 h-12 bg-brand-sky border-2 border-black flex items-center justify-center mb-6"><iconify-icon icon="solar:transfer-horizontal-linear" class="text-2xl text-black"></iconify-icon></div>
+                        <div class="w-12 h-12 bg-brand-sky border-2 border-black flex items-center justify-center mb-6"><iconify-icon aria-hidden="true" icon="solar:transfer-horizontal-linear" class="text-2xl text-black"></iconify-icon></div>
                         <h3 class="font-heading text-xl uppercase mb-3">Handover documents</h3>
                         <p class="text-gray-700 dark:text-gray-300 leading-relaxed">Changing roles or going on leave? Hand over the context, decisions and open work in one document.</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 font-mono text-xs uppercase">
-                    <div class="flex items-center gap-3"><iconify-icon icon="solar:lock-linear" class="text-xl"></iconify-icon> Not used to train AI models</div>
-                    <div class="flex items-center gap-3"><iconify-icon icon="solar:shield-check-linear" class="text-xl"></iconify-icon> We never sell your data</div>
-                    <div class="flex items-center gap-3"><iconify-icon icon="solar:export-linear" class="text-xl"></iconify-icon> Export entries, delete your account</div>
+                    <div class="flex items-center gap-3"><iconify-icon aria-hidden="true" icon="solar:lock-linear" class="text-xl"></iconify-icon> Not used to train AI models</div>
+                    <div class="flex items-center gap-3"><iconify-icon aria-hidden="true" icon="solar:shield-check-linear" class="text-xl"></iconify-icon> We never sell your data</div>
+                    <div class="flex items-center gap-3"><iconify-icon aria-hidden="true" icon="solar:export-linear" class="text-xl"></iconify-icon> Export entries, delete your account</div>
                 </div>
             </div>
         </section>
@@ -389,10 +389,10 @@
                         <h3 class="font-heading text-2xl uppercase mb-2">Free</h3>
                         <div class="mb-6"><span class="font-heading text-5xl font-bold">$0</span></div>
                         <ul class="space-y-3 mb-8 text-sm flex-1">
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Unlimited voice recordings</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Entries organized by project and skill</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> 5 AI-generated outputs a month</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Text export</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Unlimited voice recordings</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Entries organized by project and skill</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> 5 AI-generated outputs a month</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Text export</li>
                         </ul>
                         <a href="#download" class="cursor-hover block text-center border-2 border-[#1A1A1A] dark:border-[#333333] py-3 font-heading uppercase font-semibold text-sm hover:bg-[#1A1A1A] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">Get the app</a>
                     </div>
@@ -400,11 +400,11 @@
                         <h3 class="font-heading text-2xl uppercase mb-2">Pro monthly</h3>
                         <div class="mb-6"><span class="font-heading text-5xl font-bold">$9.99</span><span class="font-mono text-sm">/month</span></div>
                         <ul class="space-y-3 mb-8 text-sm flex-1">
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Everything in Free</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Unlimited AI-generated outputs</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> PDF and Word export</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Advanced insights</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Career growth coaching</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Everything in Free</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Unlimited AI-generated outputs</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> PDF and Word export</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Advanced insights</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Career growth coaching</li>
                         </ul>
                         <a href="#download" class="cursor-hover block text-center bg-brand-yellow text-black border-2 border-black py-3 font-heading uppercase font-semibold text-sm hover:bg-black hover:text-brand-yellow transition-colors">Get the app</a>
                     </div>
@@ -414,8 +414,8 @@
                         <div class="mb-2"><span class="font-heading text-5xl font-bold">$79.99</span><span class="font-mono text-sm">/year</span></div>
                         <p class="font-mono text-xs text-[#006B50] dark:text-brand-mint mb-6">About $6.67 a month, $39.89 less than 12 months of monthly</p>
                         <ul class="space-y-3 mb-8 text-sm flex-1">
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Everything in Pro monthly</li>
-                            <li class="flex gap-2"><iconify-icon icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> One payment a year</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> Everything in Pro monthly</li>
+                            <li class="flex gap-2"><iconify-icon aria-hidden="true" icon="solar:check-circle-linear" class="text-brand-mint text-lg shrink-0"></iconify-icon> One payment a year</li>
                         </ul>
                         <a href="#download" class="cursor-hover block text-center bg-brand-mint text-black border-2 border-black py-3 font-heading uppercase font-semibold text-sm hover:bg-black hover:text-brand-mint transition-colors">Get the app</a>
                     </div>
@@ -441,7 +441,7 @@
                     <details class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             I've tried brag docs before. They never stick.
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
                             Brag docs fail because writing about yourself mid-flow feels awkward. SpeakFolio uses voice: 30 seconds of talking while the win is fresh, like you're telling a friend. No typing, no template to fill in.
@@ -450,7 +450,7 @@
                     <details class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             I don't have time to document my work.
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
                             One short voice note when something goes well. Talk, don't type. The time you save comes back at review season, when the record is already written.
@@ -459,7 +459,7 @@
                     <details class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             I don't want to sound like I'm bragging.
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
                             SpeakFolio writes your wins as professional documentation: what happened, what you did, what changed. You're not bragging; you're keeping receipts.
@@ -468,16 +468,16 @@
                     <details class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             What do Free and Pro include?
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
-                            Free stays free: unlimited voice recordings and 5 AI-generated outputs a month. Pro is US$9.99 a month or US$79.99 a year and adds unlimited outputs, PDF and Word export, advanced insights and career growth coaching. Pro is billed by the App Store or Google Play in your local price and renews until you cancel in your store's subscription settings. See the <a href="terms.html" class="underline">Terms</a>.
+                            Free stays free: unlimited voice recordings and 5 AI-generated outputs a month. Pro is US$9.99 a month or US$79.99 a year and adds unlimited outputs, PDF and Word export, advanced insights and career growth coaching. Pro is billed by the App Store or Google Play in your local currency and renews until you cancel in your store's subscription settings. See the <a href="terms.html" class="underline">Terms</a>.
                         </div>
                     </details>
                     <details class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             Is my data private?
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
                             Your entries are yours. We don't sell your data, and your content is not used to train AI models. Data travels over encrypted connections. You can export your entries, and you can delete your account in the app, or by email if you no longer have it (see <a href="delete-account.html" class="underline">Delete account</a>). Details are in the <a href="privacy.html" class="underline">Privacy Policy</a>.
@@ -486,7 +486,7 @@
                     <details data-hub-link hidden class="group border-2 border-[#1A1A1A] dark:border-[#333333] bg-white dark:bg-[#0A0A0A]">
                         <summary class="cursor-hover flex justify-between items-center gap-4 p-5 md:p-6 font-heading text-lg uppercase list-none">
                             Is there a web version?
-                            <iconify-icon icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
+                            <iconify-icon aria-hidden="true" icon="solar:add-circle-linear" class="shrink-0 group-open:rotate-45 transition-transform" width="24"></iconify-icon>
                         </summary>
                         <div class="px-5 md:px-6 pb-6 text-gray-700 dark:text-gray-300 leading-relaxed">
                             Yes. Your entries are also available in the browser: <a href="https://speakfoliohub.kentrologia.com/" class="underline">sign in on the web</a> with the same account you use in the app.
