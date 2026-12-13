@@ -2,6 +2,10 @@
 
 The live site is whatever is on `main`. GitHub Pages rebuilds it after people push to `main`; a push made by a workflow does not start a build on its own, so the restore workflow asks for one. The site as it was before PR #4 is saved as the tag `site-before-4` (commit ba5473a).
 
+## Where the button is
+
+The "Restore previous site" button is in the repository's GitHub Actions tab, not on the public site. Only people with write access to the repository can see or press it. A button on speakfolio.kentrologia.com would be pressable by any visitor, and anyone could then swap the live site, so it cannot be made safe there.
+
 There are two ways back. Both add a new commit to `main`; neither deletes or rewrites anything, so either can itself be undone.
 
 ## Option 1: the "Restore previous site" button

@@ -1,10 +1,50 @@
 # Copy changes: live site vs PR #4
 
-"Current (live)" is `main` today, served at speakfolio.kentrologia.com (tag `site-before-4`). "New" is this branch. Text is quoted exactly as it appears on the page; headings are written in the case they have in the HTML (the page shows them in capitals).
+"Current (live)" is `main` today, served at speakfolio.kentrologia.com (tag `site-before-4`). "New" is this branch. Text is quoted exactly as it appears in the HTML; headings are written in the case they have in the HTML (the page shows them in capitals).
 
 Only `index.html` and `support.html` change. Privacy, Terms and Delete account read the same as live.
 
-To undo after merging, see [REVERT.md](REVERT.md).
+Screenshots, full page in light mode: [live desktop](review/live-desktop.png) · [new desktop](review/new-desktop.png) · [live mobile](review/live-mobile.png) · [new mobile](review/new-mobile.png).
+
+To undo after merging, see [REVERT.md](REVERT.md). The undo button is in GitHub Actions, not on the public page.
+
+## Summary
+
+| Group | What | Why |
+|---|---|---|
+| Changed because it was false | Waitlist forms, "Beta Access Open", the waitlist count | The app is live on both stores. |
+| | Founding 100 offer, "51 of 100 spots claimed" | No such offer in the app; the count was not real. |
+| | "143 documented wins", "Most users capture 2-3 wins per week", "100+ entries by review season" | Invented numbers; twice a week for six months is about 50, not 100+. |
+| | "$10,000. That's what you left on the table", "One raise negotiation pays for a decade" | Cannot be backed up. |
+| | "Runs quietly in the background", "Every shipped project is captured" | The app saves only what you record. |
+| | "Situation, Task, Action, Result", "STAR structuring" | Entries are title, summary, context, action, result, impact and skills. |
+| | "Done in 12 minutes, not 12 hours", "Self-Eval in 10 Minutes", "State-of-the-art" | Never measured; cannot be checked. |
+| | Free plan "5 voice captures per month", "30-day history", "30 days free", "No auto-billing" | Recording is unlimited on Free; the limit is 5 AI outputs a month; there is no trial; Pro renews until cancelled. |
+| | The before/after "after" text ("Led", "Q2", "critical") | It added things the speaker never said. |
+| New claims | Google Play badge and "Is SpeakFolio on Android?" | The app is on Google Play. |
+| | "What you can generate": six outputs, named as in the app | `OUTPUT_TYPE_INFO` in the app. |
+| | Pro: "PDF and Word export" and "Career assistant: a coach brief on your career goal" | Both are Pro-only in the app (`ExportSheet.tsx`, `use-coach-insight.ts`); the name matches the app's Career Assistant screen and its "Career goal and coach brief" line. |
+| | "Not used to train AI models", "We never sell your data", "encrypted connections" | Same statements as privacy.html on this branch. |
+| | "US prices. The App Store or Google Play shows your local price." | Store pricing works this way. |
+| For Ero to decide | The six outputs | You asked for "over six"; the app has exactly six. If you mean more, the app's list comes first. |
+| | "Career assistant" in the Pro list | It shows on Sundays once you have 3 entries, so a new Pro user does not see it on day one. Keep, reword or drop. |
+| | Free plan "5 AI-generated outputs a month" | True today. If the cap changes with the refinement-cap PRs (#244/#245), this line and `scripts/check.sh` change with it. |
+| | New page title, search description and "Your next win is today" band | Wording and tone only; nothing factual. |
+| | Product Hunt "Featured" badge removed | Put it back if you want it; it was not false. |
+
+## What a live visitor sees today
+
+The live page is built for both modes. Its config has `launched: true`, and a script then changes the page as it loads:
+
+- the waitlist forms in the hero, mid-page band and footer are hidden and an App Store button shows instead (iPhone only; there is no Google Play button);
+- the separate waitlist section, with its "0 professionals on the waitlist" count, is hidden;
+- buttons are relabelled: "Join Waitlist" becomes "Download Free", "Start Free", "Start Free Trial" or "Get Annual Plan", and links go to the App Store.
+
+The "Current (live)" column quotes the HTML source, so it still shows the waitlist text. Use [review/live-desktop.png](review/live-desktop.png) for exactly what a visitor sees. Text the script does not touch, such as "Beta Access Open", the Founding 100 offer and "143 documented wins", is visible on the live page.
+
+## Hidden FAQ
+
+The new FAQ has 8 questions in the HTML but shows 7. "Is there a web version?" (with a "sign in on the web" link) and the "Sign in on the web" links in the menu, hero, final call to action and footer stay hidden until `SPEAKFOLIO_CONFIG.hubOpen` is set to `true` in `index.html`, when the web Hub opens to the public.
 
 ## Page order
 
@@ -21,7 +61,7 @@ To undo after merging, see [REVERT.md](REVERT.md).
 | 8. Before/after ("From Scrambling to Prepared") | 8. Before/after ("30 seconds in. Review-ready out.") |
 | 9. Pricing with the Founding 100 offer | 10. Pricing (Free, Pro monthly, Pro annual) |
 | 10. Waitlist section | (removed) |
-| 11. FAQ (5 questions) | 11. FAQ (7 questions) |
+| 11. FAQ (5 questions) | 11. FAQ (7 questions shown, 1 hidden) |
 | 12. Final CTA and footer | 12. Final CTA and footer |
 
 ## Page title and search description
@@ -143,13 +183,15 @@ Why: the $10,000 figure cannot be backed up.
 
 Why: the old "after" added things the speaker never said ("Led", "Q2", "critical").
 
+Where the three trust lines went: "Your data stays yours" is now the trust row under "What you can generate" ("Not used to train AI models · We never sell your data · Export entries, delete your account"), "30 seconds in, review-ready out" is now this section's heading, and "Built for professionals in tech, consulting, and operations" was dropped. Screenshots: [live desktop](review/live-desktop.png) · [new desktop](review/new-desktop.png).
+
 ## Pricing
 
 | Current (live) | New |
 |---|---|
 | Simple Pricing. Serious Value. / One raise negotiation pays for a decade. Pick the plan that fits. | Simple pricing / Start free. Upgrade in the app when you want unlimited outputs. |
 | **Free $0/month:** 5 voice captures per month · Basic STAR structuring · 30-day history · Export to text · Join Waitlist | **Free $0:** Unlimited voice recordings · Entries organized by project and skill · 5 AI-generated outputs a month · Text export · Get the app |
-| **Pro Monthly $9.99/month (Most Popular):** Unlimited voice captures · Advanced STAR structuring with metrics · Unlimited history · Export to PDF, Word, and text · Project tagging and search · Review generation · Join Waitlist · 30 days free. Cancel anytime. | **Pro monthly $9.99/month:** Everything in Free · Unlimited AI-generated outputs · PDF and Word export · Career growth coaching · Get the app |
+| **Pro Monthly $9.99/month (Most Popular):** Unlimited voice captures · Advanced STAR structuring with metrics · Unlimited history · Export to PDF, Word, and text · Project tagging and search · Review generation · Join Waitlist · 30 days free. Cancel anytime. | **Pro monthly $9.99/month:** Everything in Free · Unlimited AI-generated outputs · PDF and Word export · Career assistant: a coach brief on your career goal · Get the app |
 | **Pro Annual $79.99/year (Best Value):** $6.67/mo - save 33% vs monthly · Everything in Pro, billed annually · (same list) · Join Waitlist · Pay once. Save $39.89 per year. | **Pro annual $79.99/year (Save 33%):** About $6.67 a month, $39.89 less than 12 months of monthly · Everything in Pro monthly · One payment a year · Get the app |
 | **Founding 100:** 51 of 100 spots claimed · $49.99 one-time · Lifetime Pro access... · Claim Your Spot · This offer closes permanently when 100 spots are claimed. | (removed) |
 | (none) | App Store and Google Play badges |
@@ -166,9 +208,9 @@ Why: the live Free plan limits (5 captures, 30-day history) and the free trial a
 | **I don't want to sound like a bragger.** Neither do we. SpeakFolio structures your wins as professional documentation, not self-promotion. Factual: here's what happened, here's the outcome, here's who benefited. You're not bragging; you're keeping receipts. There's a difference. | **I don't want to sound like I'm bragging.** Neither do we. SpeakFolio writes your wins as professional documentation, not self-promotion: what happened, what you did, what changed. You're not bragging; you're keeping receipts. There's a difference. |
 | (none) | **What can SpeakFolio make from my notes?** Six documents: Performance Review, Handover Document, Resume Bullets, Promotion Case, Interview Prep and Salary Brief. Each one is built from the entries you choose, by time range, project or hand-picked entries, and you can edit it before you copy or export it. The Free plan includes 5 of these a month. |
 | (none) | **Is SpeakFolio on Android?** Yes. SpeakFolio is on the App Store for iPhone and on Google Play for Android. Download it free from either store. |
-| **What happens after the free trial?** You choose. Free plan (limited captures), Pro monthly ($9.99/month), or Pro annual ($79.99/year, save 33%). All Pro features are the same; annual just saves you $39.89. No surprise charges. No auto-billing. Cancel anytime. One successful raise negotiation pays for a decade. | **What do Free and Pro include?** Free stays free: unlimited voice recordings and 5 AI-generated outputs a month. Pro is US$9.99 a month or US$79.99 a year and adds unlimited outputs, PDF and Word export and career growth coaching. Pro is billed by the App Store or Google Play in your local currency and renews until you cancel in your store's subscription settings. See the Terms. |
+| **What happens after the free trial?** You choose. Free plan (limited captures), Pro monthly ($9.99/month), or Pro annual ($79.99/year, save 33%). All Pro features are the same; annual just saves you $39.89. No surprise charges. No auto-billing. Cancel anytime. One successful raise negotiation pays for a decade. | **What do Free and Pro include?** Free stays free: unlimited voice recordings and 5 AI-generated outputs a month. Pro is US$9.99 a month or US$79.99 a year and adds unlimited outputs, PDF and Word export, and the Career assistant, a coach brief on your career goal. Pro is billed by the App Store or Google Play in your local currency and renews until you cancel in your store's subscription settings. See the Terms. |
 | **Is my data private?** 100%. Your career documentation is yours. We don't sell your data. We don't train models on your wins. Export everything anytime. Delete everything with one click. Your proof, your control. | **Is my data private?** Your entries are yours. We don't sell your data, and your content is not used to train AI models. Data travels over encrypted connections. You can export your entries, and you can delete your account in the app, or by email if you no longer have it (see Delete account). Details are in the Privacy Policy. |
-| (none) | **Is there a web version?** Hidden until the web Hub opens to the public. |
+| (none) | **Is there a web version?** Hidden until the web Hub opens to the public (see "Hidden FAQ"). |
 
 Why: "Most users capture 2-3 wins per week" was an invented statistic; there is no free trial and subscriptions do renew ("No auto-billing" was wrong); deletion is not one click.
 
@@ -199,7 +241,7 @@ Why: "Most users capture 2-3 wins per week" was an invented statistic; there is 
 - "Situation, Task, Action, Result" and "STAR structuring".
 - "Runs quietly in the background", "Every shipped project is captured", "State-of-the-art language processing", "Done in 12 minutes, not 12 hours", "Self-Eval in 10 Minutes".
 - Wrong pricing terms: "30 days free", "No auto-billing", "5 voice captures per month", "30-day history".
-- The Product Hunt badge and the three trust lines under the before/after example.
+- The Product Hunt badge and the three trust lines under the before/after example (two of them moved; see "Before / after").
 
 ## Added
 
@@ -209,7 +251,7 @@ Why: "Most users capture 2-3 wins per week" was an invented statistic; there is 
 - Pricing note: US prices, local price in the store, renews until cancelled.
 - Android steps on the Support page.
 - A hidden "Sign in on the web" link, switched on later with one config flag when the web Hub opens.
-- A "Restore previous site" button in GitHub Actions (see [REVERT.md](REVERT.md)).
+- A "Restore previous site" button in GitHub Actions, not on the public page (see [REVERT.md](REVERT.md)).
 
 ## Screenshots
 
