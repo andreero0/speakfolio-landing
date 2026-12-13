@@ -46,17 +46,18 @@ jobs:
         run: |
           set -euo pipefail
           # The input must name an existing tag, nothing else.
-          if ! printf '%s' "$TAG" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
-            echo "::error::Tag name has characters that are not allowed: $TAG"; exit 1
+          # Whole-string check (no newlines); errors never echo the raw input.
+          if ! [[ "$TAG" =~ ^[A-Za-z0-9._/-]+$ ]] || ! git check-ref-format "refs/tags/$TAG"; then
+            echo "::error::The tag name may only use letters, digits, '.', '_', '/' and '-'."; exit 1
           fi
           if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
-            echo "::error::No tag named $TAG. Existing tags:"; git tag -l; exit 1
+            echo "::error::That tag does not exist. Existing tags:"; git tag -l; exit 1
           fi
           target_tree=$(git rev-parse "refs/tags/$TAG^{tree}")
           orig_main=$(git rev-parse HEAD)
           # Site files that differ between main and the tag (workflow files excluded).
-          if git diff --quiet "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'; then
-            echo "main already matches $TAG; nothing to commit."; exit 0
+          if git diff --quiet --ignore-submodules=none "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'; then
+            echo "main already matches $TAG; nothing to commit. Requesting a Pages build anyway." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -71,8 +72,8 @@ jobs:
           fi
           git commit -m "Restore site to $TAG" -m "Run by ${GITHUB_ACTOR} from the Restore previous site workflow (run ${GITHUB_RUN_ID}). Main's files now match tag $TAG; earlier history is kept."
           # Safety checks: site files equal the tag; workflow files equal old main.
-          git diff --quiet "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'
-          git diff --quiet "$orig_main" HEAD -- .github/workflows
+          git diff --quiet --ignore-submodules=none "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'
+          git diff --quiet --ignore-submodules=none "$orig_main" HEAD -- .github/workflows
           # Plain fast-forward push. If main moved meanwhile, this fails; run it again.
           git push origin HEAD:main
           echo "Restored main to $TAG as $(git rev-parse --short HEAD)." >> "$GITHUB_STEP_SUMMARY"
@@ -82,8 +83,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null; then
-            echo "Pages build requested; the site updates in a minute or two." >> "$GITHUB_STEP_SUMMARY"
+            echo "Pages build requested. Check Actions > pages-build-deployment for the deploy, then the site." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::warning::Pages build request failed. Open Actions > pages-build-deployment and re-run the latest run; it builds the newest commit on main."
+            echo "::error::The Pages build request failed. main is already restored; run this workflow again with the same tag to request the build again."
             exit 1
           fi

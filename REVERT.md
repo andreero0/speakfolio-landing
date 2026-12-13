@@ -1,6 +1,6 @@
 # Putting the old site back
 
-The live site is whatever is on `main`. GitHub Pages republishes it after every change to `main`. The site as it was before PR #4 is saved as the tag `site-before-4` (commit ba5473a).
+The live site is whatever is on `main`. GitHub Pages rebuilds it after people push to `main`; a push made by a workflow does not start a build on its own, so the restore workflow asks for one. The site as it was before PR #4 is saved as the tag `site-before-4` (commit ba5473a).
 
 There are two ways back. Both add a new commit to `main`; neither deletes or rewrites anything, so either can itself be undone.
 
@@ -9,7 +9,8 @@ There are two ways back. Both add a new commit to `main`; neither deletes or rew
 1. Open the repository on GitHub and click **Actions**.
 2. In the left list, click **Restore previous site**.
 3. Click **Run workflow**. Leave the tag as `site-before-4` and click the green **Run workflow** button.
-4. Wait for the run to turn green (under a minute). It commits the old files onto `main` and asks GitHub Pages to rebuild. The site changes a minute or two later.
+4. Wait for the run to turn green. Green means the old files are committed to `main` and the Pages build was requested; it does not mean the site is already updated.
+5. Open **Actions > pages-build-deployment** and wait for its newest run to finish, then reload the site.
 
 The button only appears once PR #4 is merged, because GitHub shows workflow buttons from `main`.
 
@@ -21,7 +22,7 @@ To go forward again, run the same workflow with a tag that points at the newer s
 git fetch origin && git tag -a site-after-4 origin/main -m "Site after PR #4" && git push origin site-after-4
 ```
 
-If the last step reports that the Pages build request failed, open **Actions > pages-build-deployment** and click **Re-run all jobs** on the latest run; it builds the newest commit on `main`.
+If the last step reports that the Pages build request failed, run **Restore previous site** again with the same tag. `main` already matches, so it commits nothing and only asks for the build again.
 
 ## Option 2: GitHub's Revert button on the PR
 
@@ -37,4 +38,6 @@ The button's script was run on a scratch copy of the repository with #4 merged i
 
 - Restoring `site-before-4` made a new commit whose parent is the merged commit. Every file outside `.github/workflows/` matched the tag exactly (`git diff` and `git ls-tree` both empty).
 - Restoring a tag of the merged site brought the files back exactly.
-- Running it again when nothing differs does nothing. A tag that does not exist, or a name with characters other than letters, digits, `.`, `_`, `/` and `-`, stops the run before any change.
+- Running it again when nothing differs commits nothing (it still asks Pages for a build). A tag that does not exist, or a name with characters other than letters, digits, `.`, `_`, `/` and `-` (including a line break), stops the run before any change.
+
+Not tested here: the push and the Pages build request against GitHub itself. Those run for the first time when the button is used.
