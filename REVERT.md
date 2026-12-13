@@ -4,7 +4,7 @@ The live site is whatever is on `main`. GitHub Pages rebuilds it after people pu
 
 ## Where the button is
 
-The "Restore previous site" button is in the repository's GitHub Actions tab, not on the public site. Only people with write access to the repository can see or press it. A button on speakfolio.kentrologia.com would be pressable by any visitor, and anyone could then swap the live site, so it cannot be made safe there.
+The "Restore previous site" button is in the repository's GitHub Actions tab, not on the public site. Only people with write access to the repository can run it. A button on speakfolio.kentrologia.com would be pressable by any visitor, and anyone could then swap the live site, so it cannot be made safe there.
 
 There are two ways back. Both add a new commit to `main`; neither deletes or rewrites anything, so either can itself be undone.
 
