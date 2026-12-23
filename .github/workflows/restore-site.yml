@@ -1,0 +1,90 @@
+# One-button rollback for speakfolio.kentrologia.com.
+#
+# Actions > Restore previous site > Run workflow. It makes main's files match a
+# tag (default site-before-4, the site as it was before PR #4) and commits that
+# as a NEW commit on main. History is never rewritten and nothing is force-pushed,
+# so the restore itself can be undone by running this again with another tag or
+# by reverting its commit.
+#
+# Two details:
+# - The .github/workflows/ folder is kept as it is on main. GITHUB_TOKEN may not
+#   push changes to workflow files, and keeping it means this button is still
+#   there after a restore. Every other file matches the tag exactly.
+# - A push made with GITHUB_TOKEN does not start a GitHub Pages build, so the last
+#   step asks Pages for a build through the API.
+name: Restore previous site
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to restore (git tag -l lists them)"
+        required: true
+        default: site-before-4
+
+permissions:
+  contents: write   # commit and push the restore to main
+  pages: write      # request the Pages rebuild after the push
+
+concurrency:
+  group: restore-site
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Commit the tag's files onto main
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          # The input must name an existing tag, nothing else.
+          # Whole-string check (no newlines); errors never echo the raw input.
+          if ! [[ "$TAG" =~ ^[A-Za-z0-9._/-]+$ ]] || ! git check-ref-format "refs/tags/$TAG"; then
+            echo "::error::The tag name may only use letters, digits, '.', '_', '/' and '-'."; exit 1
+          fi
+          if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
+            echo "::error::That tag does not exist. Existing tags:"; git tag -l; exit 1
+          fi
+          target_tree=$(git rev-parse "refs/tags/$TAG^{tree}")
+          orig_main=$(git rev-parse HEAD)
+          # Site files that differ between main and the tag (workflow files excluded).
+          if git diff --quiet --ignore-submodules=none "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'; then
+            echo "main already matches $TAG; nothing to commit. Requesting a Pages build anyway." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Make the index and working tree exactly the tag's tree: files added
+          # since the tag are removed, changed files are put back.
+          git read-tree -u --reset "$target_tree"
+          # Put main's workflow files back (see the note at the top).
+          git rm -r -q --cached --ignore-unmatch .github/workflows
+          rm -rf .github/workflows
+          if git cat-file -e "$orig_main:.github/workflows" 2>/dev/null; then
+            git checkout "$orig_main" -- .github/workflows
+          fi
+          git commit -m "Restore site to $TAG" -m "Run by ${GITHUB_ACTOR} from the Restore previous site workflow (run ${GITHUB_RUN_ID}). Main's files now match tag $TAG; earlier history is kept."
+          # Safety checks: site files equal the tag; workflow files equal old main.
+          git diff --quiet --ignore-submodules=none "refs/tags/$TAG" HEAD -- . ':(exclude).github/workflows'
+          git diff --quiet --ignore-submodules=none "$orig_main" HEAD -- .github/workflows
+          # Plain fast-forward push. If main moved meanwhile, this fails; run it again.
+          git push origin HEAD:main
+          echo "Restored main to $TAG as $(git rev-parse --short HEAD)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ask GitHub Pages to rebuild main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null; then
+            echo "Pages build requested. Check Actions > pages-build-deployment for the deploy, then the site." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::The Pages build request failed. main is already restored; run this workflow again with the same tag to request the build again."
+            exit 1
+          fi
